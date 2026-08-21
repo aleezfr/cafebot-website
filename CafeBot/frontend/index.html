@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CafeBot Café</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="logo">CafeBot</a>
+      <nav class="site-nav">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#hours">Hours &amp; Location</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="home" class="hero">
+      <div class="container hero-inner">
+        <h1>Great Coffee, Great Company</h1>
+        <p class="hero-subtitle">Freshly brewed coffee and homemade treats in the heart of the city.</p>
+        <a href="#menu" class="btn btn-primary">View Menu</a>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="container about-inner">
+        <div class="about-text">
+          <h2>About CafeBot</h2>
+          <p>
+            CafeBot started as a small neighborhood coffee corner with one simple goal: serve
+            honest, high-quality coffee in a warm and welcoming space. Every cup is brewed with
+            care, and every pastry is baked fresh each morning. Whether you're stopping in for a
+            quick espresso or settling in with a book, our doors — and our coffee pot — are always
+            open.
+          </p>
+        </div>
+        <div class="about-image" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section id="menu" class="menu">
+      <div class="container">
+        <h2>Our Menu</h2>
+        <div class="menu-grid">
+
+          <article class="menu-card">
+            <h3>Espresso</h3>
+            <p class="price">$3.00</p>
+            <p class="description">A bold, concentrated shot of our signature dark roast blend.</p>
+          </article>
+
+          <article class="menu-card">
+            <h3>Cappuccino</h3>
+            <p class="price">$4.25</p>
+            <p class="description">Espresso topped with steamed milk and a thick layer of foam.</p>
+          </article>
+
+          <article class="menu-card">
+            <h3>Latte</h3>
+            <p class="price">$4.50</p>
+            <p class="description">Smooth espresso with steamed milk and a light layer of foam.</p>
+          </article>
+
+          <article class="menu-card">
+            <h3>Cold Brew</h3>
+            <p class="price">$4.00</p>
+            <p class="description">Slow-steeped for 18 hours for a smooth, naturally sweet finish.</p>
+          </article>
+
+          <article class="menu-card">
+            <h3>Butter Croissant</h3>
+            <p class="price">$3.50</p>
+            <p class="description">Flaky, buttery, and baked fresh in-house every morning.</p>
+          </article>
+
+          <article class="menu-card">
+            <h3>Avocado Toast</h3>
+            <p class="price">$7.50</p>
+            <p class="description">Sourdough toast topped with smashed avocado, chili flakes, and lime.</p>
+          </article>
+
+          <article class="menu-card">
+            <h3>Blueberry Muffin</h3>
+            <p class="price">$3.25</p>
+            <p class="description">Moist and studded with sweet, juicy blueberries.</p>
+          </article>
+
+          <article class="menu-card">
+            <h3>New York Cheesecake</h3>
+            <p class="price">$5.75</p>
+            <p class="description">Rich and creamy, served with a graham cracker crust.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="hours" class="hours">
+      <div class="container hours-inner">
+        <div class="hours-block">
+          <h2>Hours</h2>
+          <dl class="hours-list">
+            <div class="hours-row"><dt>Monday – Friday</dt><dd>7:00 AM – 7:00 PM</dd></div>
+            <div class="hours-row"><dt>Saturday</dt><dd>8:00 AM – 8:00 PM</dd></div>
+            <div class="hours-row"><dt>Sunday</dt><dd>8:00 AM – 4:00 PM</dd></div>
+          </dl>
+        </div>
+        <div class="location-block">
+          <h2>Location</h2>
+          <address>
+            123 Main Street<br>
+            Springfield, ST 12345<br>
+            <a href="tel:+15551234567">(555) 123-4567</a>
+          </address>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 CafeBot Café. All rights reserved.</p>
+      <ul class="footer-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#hours">Hours &amp; Location</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <div class="chat-widget">
+    <button type="button" class="chat-toggle" id="chatToggle" aria-expanded="false" aria-controls="chatWindow" aria-label="Open chat">
+      <span class="chat-toggle-icon chat-icon-open" aria-hidden="true">&#128172;</span>
+      <span class="chat-toggle-icon chat-icon-close" aria-hidden="true">&times;</span>
+    </button>
+
+    <div class="chat-window" id="chatWindow" role="dialog" aria-label="CafeBot chat" aria-hidden="true">
+      <div class="chat-header">
+        <span>CafeBot</span>
+        <button type="button" class="chat-close" id="chatClose" aria-label="Close chat">&times;</button>
+      </div>
+      <div class="chat-messages" id="chatMessages"></div>
+      <form class="chat-input-row" id="chatForm">
+        <input type="text" class="chat-input" id="chatInput" placeholder="Type a message..." autocomplete="off" aria-label="Message">
+        <button type="submit" class="chat-send" id="chatSend" aria-label="Send message">&#10148;</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
