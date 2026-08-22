@@ -9,7 +9,8 @@
   const messages = document.getElementById('chatMessages');
   const chatWindow = document.getElementById('chatWindow');
 
-  const MOCK_REPLY = "Hi! I'm CafeBot. My AI brain isn't connected yet.";
+  const FALLBACK_REPLY = "Sorry, I'm having trouble connecting right now. Please try again in a moment.";
+  let conversationHistory = [];
 
   function addBubble(text, sender) {
     const bubble = document.createElement('div');
@@ -17,6 +18,16 @@
     bubble.textContent = text;
     messages.appendChild(bubble);
     messages.scrollTop = messages.scrollHeight;
+    return bubble;
+  }
+
+  function showTypingIndicator() {
+    const bubble = document.createElement('div');
+    bubble.className = 'chat-bubble bot chat-typing';
+    bubble.innerHTML = '<span></span><span></span><span></span>';
+    messages.appendChild(bubble);
+    messages.scrollTop = messages.scrollHeight;
+    return bubble;
   }
 
   function setOpen(open) {
@@ -36,14 +47,29 @@
     setOpen(false);
   });
 
-  form.addEventListener('submit', function (e) {
+  form.addEventListener('submit', async function (e) {
     e.preventDefault();
     const text = input.value.trim();
     if (!text) return;
     addBubble(text, 'user');
     input.value = '';
-    setTimeout(function () {
-      addBubble(MOCK_REPLY, 'bot');
-    }, 400);
+
+    const typingBubble = showTypingIndicator();
+
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text, conversationHistory: conversationHistory.slice(-10) }),
+      });
+      if (!res.ok) throw new Error('Request failed with status ' + res.status);
+      const data = await res.json();
+      typingBubble.remove();
+      addBubble(data.reply || FALLBACK_REPLY, 'bot');
+      conversationHistory = data.conversationHistory || conversationHistory;
+    } catch (err) {
+      typingBubble.remove();
+      addBubble(FALLBACK_REPLY, 'bot');
+    }
   });
 })();
